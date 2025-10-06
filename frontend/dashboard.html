@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Citas Médicas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <h1>MediSchedule</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="dashboard-container fade-in">
+            <aside class="sidebar">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 id="userName">Usuario</h3>
+                    <span class="user-role" id="userRole">Rol</span>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><a href="#" data-section="bienvenida" class="active">
+                            <i class="fas fa-home"></i>Bienvenida
+                        </a></li>
+                        
+                        <!-- Opciones para Pacientes -->
+                        <li class="role-option" id="paciente-options" style="display: none;">
+                            <a href="#" data-section="registrar-cita">
+                                <i class="fas fa-calendar-plus"></i>Registrar Cita
+                            </a>
+                        </li>
+                        <li class="role-option" id="paciente-citas-option" style="display: none;">
+                            <a href="#" data-section="mis-citas">
+                                <i class="fas fa-list-alt"></i>Mis Citas
+                            </a>
+                        </li>
+                        
+                        <!-- Opciones para Médicos -->
+                        <li class="role-option" id="medico-options" style="display: none;">
+                            <a href="#" data-section="mis-citas">
+                                <i class="fas fa-calendar-check"></i>Mis Citas
+                            </a>
+                        </li>
+                        
+                        <!-- Opciones para Administradores -->
+                        <li class="role-option" id="admin-medicos-option" style="display: none;">
+                            <a href="#" data-section="medicos">
+                                <i class="fas fa-user-md"></i>Médicos
+                            </a>
+                        </li>
+                        <li class="role-option" id="admin-pacientes-option" style="display: none;">
+                            <a href="#" data-section="pacientes">
+                                <i class="fas fa-users"></i>Pacientes
+                            </a>
+                        </li>
+                        <li class="role-option" id="admin-citas-option" style="display: none;">
+                            <a href="#" data-section="citas">
+                                <i class="fas fa-calendar-alt"></i>Citas
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="dashboard-content">
+                <!-- Sección Bienvenida -->
+                <div id="bienvenida-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Bienvenido al Dashboard</h2>
+                    </div>
+                    <div class="card">
+                        <h3 id="welcomeMessage">Bienvenido al sistema de citas médicas</h3>
+                        <p>Utiliza el menú lateral para navegar entre las diferentes secciones disponibles según tu rol.</p>
+                        
+                        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 2rem;">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h3>Gestión de Citas</h3>
+                                <p>Administra tus citas médicas de forma eficiente y organizada</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h3>Horarios Flexibles</h3>
+                                <p>Encuentra horarios que se adapten a tu disponibilidad</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Seguro y Confiable</h3>
+                                <p>Sistema seguro para proteger tu información médica</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Registrar Cita (Pacientes) -->
+                <div id="registrar-cita-section" class="content-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Registrar Nueva Cita</h2>
+                    </div>
+                    <div class="card">
+                        <form id="citaForm">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                                <div class="form-group">
+                                    <label for="especialidad"><i class="fas fa-stethoscope"></i> Especialidad:</label>
+                                    <select id="especialidad" required>
+                                        <option value="">Seleccione una especialidad</option>
+                                        <option value="Cardiología">Cardiología</option>
+                                        <option value="Pediatría">Pediatría</option>
+                                        <option value="Dermatología">Dermatología</option>
+                                        <option value="Ginecología">Ginecología</option>
+                                        <option value="Ortopedia">Ortopedia</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="medico"><i class="fas fa-user-md"></i> Médico:</label>
+                                    <select id="medico" required>
+                                        <option value="">Seleccione un médico</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fecha"><i class="fas fa-calendar"></i> Fecha:</label>
+                                    <input type="date" id="fecha" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hora"><i class="fas fa-clock"></i> Hora:</label>
+                                    <select id="hora" required>
+                                        <option value="">Seleccione una hora</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 2rem;">
+                                <i class="fas fa-calendar-plus"></i> Agendar Cita
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sección Mis Citas (Compartida) -->
+                <div id="mis-citas-section" class="content-section" style="display: none;">
+                    <div class="section-header">
+                        <h2 id="misCitasTitle">Mis Citas</h2>
+                    </div>
+                    <div id="citasList" class="table-container">
+                        <!-- Las citas se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Sección Médicos (Admin) -->
+                <div id="medicos-section" class="content-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Gestión de Médicos</h2>
+                        <button id="addMedicoBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Agregar Médico
+                        </button>
+                    </div>
+                    <div id="medicosList" class="table-container">
+                        <!-- Los médicos se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Sección Pacientes (Admin) -->
+                <div id="pacientes-section" class="content-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Gestión de Pacientes</h2>
+                    </div>
+                    <div id="pacientesList" class="table-container">
+                        <!-- Los pacientes se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Sección Citas (Admin) -->
+                <div id="citas-section" class="content-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Gestión de Citas</h2>
+                    </div>
+                    <div id="citasAdminList" class="table-container">
+                        <!-- Las citas se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal para agregar médico -->
+    <div id="medicoModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Agregar Médico</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="medicoForm">
+                    <div class="form-group">
+                        <label for="medicoNombre">Nombre Completo:</label>
+                        <input type="text" id="medicoNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicoEmail">Email:</label>
+                        <input type="email" id="medicoEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicoPassword">Contraseña:</label>
+                        <input type="password" id="medicoPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicoEspecialidad">Especialidad:</label>
+                        <input type="text" id="medicoEspecialidad" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicoHorarios">Horarios:</label>
+                        <textarea id="medicoHorarios" placeholder="Ej: Lunes a Viernes: 8:00-12:00, 14:00-18:00" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Médico
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 MediSchedule - Sistema de Citas Médicas. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/paciente.js"></script>
+    <script src="js/medico.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
